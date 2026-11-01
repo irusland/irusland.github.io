@@ -5,6 +5,7 @@
     const stage = section.querySelector('.scroll-film__stage');
     const story = section.querySelector('.scroll-film__story');
     const guide = section.querySelector('.scroll-film__guide');
+    const card = section.querySelector('.scroll-film__title-card');
     const clamp = value => Math.max(0, Math.min(1, value));
     const smooth = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
     function placeStory() {
@@ -12,6 +13,8 @@
         if (overlay) stage.append(story);
         else section.append(story);
         story.inert = overlay;
+        // Static layout: the climax card is simply visible; overlay mode blooms it at the end.
+        card.classList.toggle('is-in', !overlay);
         section.style.setProperty('--film-blur', '0px');
         section.style.setProperty('--film-scale', '1');
         section.style.setProperty('--story-opacity', '0');
@@ -115,6 +118,7 @@
         section.style.setProperty('--film-scale', String(1 + blur * 0.08));
         section.style.setProperty('--story-opacity', String(title));
         story.inert = title < 0.95;
+        card.classList.toggle('is-in', title > 0.9);
         progressBar.style.transform = `scaleX(${progress})`;
         seek();
     }

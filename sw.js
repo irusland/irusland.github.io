@@ -1,21 +1,15 @@
 // When editing a local asset, update its ?v=content-hash in index.html and this list.
 const STATIC_ASSETS = [
-    "assets/site.css?v=a5535994ad1a",
-    "assets/scroll-video.css?v=786d0be9c0db",
-    "assets/site.js?v=f269e5b29d4d",
-    "assets/scroll-video.js?v=f8db10d41f0d",
+    "assets/site.css?v=8668c8f9bf0d",
+    "assets/scroll-video.css?v=56d778bed9a1",
+    "assets/site.js?v=b1e01cccfa10",
+    "assets/scroll-video.js?v=7426836b562d",
     "assets/kite-poster.jpg?v=9906cd44fa39",
     "https://avatars.githubusercontent.com/u/49832869?s=400",
-    "https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/linkedin.svg",
-    "https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/youtube.svg",
-    "https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/github.svg",
-    "https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/instagram.svg",
-    "https://www.icreatemagazine.nl/app/uploads/2023/08/Procreate.png",
-    "https://cdn.jsdelivr.net/npm/simple-icons@11.15.0/icons/telegram.svg",
-    "assets/favicon.svg?v=4f9a4121969a"
+    "assets/favicon.svg?v=d9da657de2c9"
 ];
 const CACHE_PREFIX = 'irusland-static-';
-const CACHE_NAME = CACHE_PREFIX + "ac0c93036c05";
+const CACHE_NAME = CACHE_PREFIX + "b0a80c0ad6df";
 const allowed = new Set(STATIC_ASSETS.map(path => new URL(path, self.location.href).href));
 const pending = new Map();
 
