@@ -65,7 +65,7 @@
             e.preventDefault();
             const iframe = document.createElement('iframe');
             iframe.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0`;
-            iframe.title = 'irusland YouTube video';
+            iframe.title = link.getAttribute('aria-label').replace(/^Play (video|short): /, '');
             iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
             iframe.allowFullscreen = true;
             box.classList.remove('is-loaded');
