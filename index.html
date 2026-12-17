@@ -10,26 +10,22 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=d9da657de2c9">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin,cyrillic">
+    <!-- Fonts never block the first paint: system font first, Inter swaps in when it arrives. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin,cyrillic">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin,cyrillic" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin,cyrillic"></noscript>
+    <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
     <link rel="stylesheet" href="assets/site.css?v=8668c8f9bf0d">
-    <link rel="stylesheet" href="assets/scroll-video.css?v=56d778bed9a1">
-    <link rel="stylesheet" href="assets/motion.css?v=52b1e7310f0f">
+    <link rel="stylesheet" href="assets/scroll-video.css?v=44ced73e055d">
+    <link rel="stylesheet" href="assets/motion.css?v=c1390993e7da">
     <script>document.documentElement.classList.add('js');</script>
     <script src="assets/site.js?v=b1e01cccfa10" defer></script>
-    <script src="assets/scroll-video.js?v=7426836b562d" defer></script>
-    <script src="assets/motion.js?v=5a88f8a25486" defer></script>
+    <script src="assets/scroll-video.js?v=478e69ce66de" defer></script>
+    <script src="assets/motion.js?v=26e229963dae" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Loader: counts to 100, then lifts away. Shown once per session. -->
-    <div class="loader" aria-hidden="true">
-        <div class="loader__in">
-            <span class="loader__n" data-loader-n>000</span>
-            <i class="loader__bar"><b></b></i>
-            <span class="loader__cap">irusland</span>
-        </div>
-    </div>
     <div class="progress" aria-hidden="true"></div>
 
     <!-- Brand atmosphere: a lime tunnel grid behind all content. -->
@@ -46,7 +42,7 @@
         <!-- Hero -->
         <section class="screen hero" id="top" aria-labelledby="hero-title">
             <div class="wrap center" data-reveal>
-                <img class="hero__avatar" src="https://avatars.githubusercontent.com/u/49832869?s=400" alt="Ruslan Sirazhetdinov" width="132" height="132" fetchpriority="high">
+                <span class="hero__avatar ph"><img src="https://avatars.githubusercontent.com/u/49832869?s=400" alt="Ruslan Sirazhetdinov" width="132" height="132" fetchpriority="high" decoding="async" onload="this.parentNode.classList.add('is-loaded')"></span>
                 <p class="eyebrow">AI/ML Tech Lead · World Champion</p>
                 <h1 class="hero__title" id="hero-title" data-split>Ruslan<br>Sirazhetdinov.</h1>
                 <p class="lead">I build <em>machine learning systems</em>. And fly kites at <span class="nowrap">world-champion</span> level.</p>
@@ -101,17 +97,10 @@
         </section>
 
         <!-- Scroll-controlled film; its final card is the climax of the page. -->
-        <section class="scroll-film" id="film" data-video-src="assets/kite-scroll.mp4?v=15e26b255a5f" data-video-end="1.551550" aria-labelledby="film-title">
+        <section class="scroll-film" id="film" data-frames="94" data-frames-base="assets/film/" data-frames-v="75abb862ae06" aria-labelledby="film-title">
             <div class="scroll-film__stage">
-                <video class="scroll-film__video" poster="assets/kite-poster.jpg?v=9906cd44fa39" muted playsinline preload="auto" aria-label="Scroll-controlled film"></video>
-                <div class="scroll-film__copy">
-                    <p class="scroll-film__status" role="status" hidden></p>
-                    <label class="scroll-film__picker">
-                        <span>Choose a video</span>
-                        <input type="file" accept="video/mp4,video/webm,video/quicktime" aria-label="Choose a video to preview locally">
-                    </label>
-                    <noscript><p>Enable JavaScript to explore the scroll-controlled film.</p></noscript>
-                </div>
+                <img class="scroll-film__poster" src="assets/kite-poster.jpg?v=9906cd44fa39" alt="" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')">
+                <canvas class="scroll-film__canvas" role="img" aria-label="Snowkite freestyle, a film that plays as you scroll"></canvas>
                 <div class="scroll-film__guide" aria-hidden="true" hidden>
                     <svg width="20" height="34" viewBox="0 0 20 34" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                         <path d="m4 5 6 6 6-6"/>
@@ -119,15 +108,14 @@
                         <path d="m4 23 6 6 6-6"/>
                     </svg>
                 </div>
-                <div class="scroll-film__progress" aria-hidden="true"><span></span></div>
-            </div>
-            <div class="scroll-film__story">
-                <div class="scroll-film__title-card">
-                    <p class="eyebrow">Snowkite Freestyle</p>
-                    <p class="bigstat"><span class="hot-text">№1</span></p>
-                    <h2 class="scroll-film__title" id="film-title">World Champion.</h2>
-                    <p class="scroll-film__hint">Also <em>Master of Sports</em> of Russia in sailing.</p>
-                    <a class="btn btn--secondary" href="https://youtube.com/@irusland" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span></a>
+                <div class="scroll-film__story">
+                    <div class="scroll-film__title-card">
+                        <p class="eyebrow">Snowkite Freestyle</p>
+                        <p class="bigstat"><span class="hot-text">№1</span></p>
+                        <h2 class="scroll-film__title" id="film-title">World Champion.</h2>
+                        <p class="scroll-film__hint">Also <em>Master of Sports</em> of Russia in sailing.</p>
+                        <a class="btn btn--secondary" href="https://youtube.com/@irusland" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span></a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -155,7 +143,13 @@
                 <h2 class="h2" id="youtube-title" data-split>One idea per video.</h2>
                 <div class="win">
                     <div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span class="win__title">youtube.com/@irusland</span></div>
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/Y9FJG1jNt3s" title="irusland YouTube channel" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+                    <div class="video-card ph" data-yt="Y9FJG1jNt3s">
+                        <!-- A light facade: the YouTube player (about 1 MB) loads only on click. -->
+                        <a class="yt" href="https://www.youtube.com/watch?v=Y9FJG1jNt3s" target="_blank" rel="noopener noreferrer" aria-label="Play video: Model Context Protocol explained">
+                            <img src="https://i.ytimg.com/vi/Y9FJG1jNt3s/maxresdefault.jpg" alt="" loading="lazy" decoding="async" onload="this.closest('.ph').classList.add('is-loaded')">
+                            <span class="yt__play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                        </a>
+                    </div>
                 </div>
                 <div class="actions">
                     <a class="btn btn--secondary" href="https://youtube.com/@irusland" target="_blank" rel="noopener noreferrer">More on YouTube <span aria-hidden="true">↗</span></a>
@@ -184,7 +178,7 @@
                 </div>
                 <details class="cv-preview">
                     <summary class="btn btn--ghost">Preview resume <span class="cv-preview__sign" aria-hidden="true">+</span></summary>
-                    <div class="cv-preview__frame"><iframe src="https://docs.google.com/gview?url=https://raw.githubusercontent.com/irusland/irusland/main/Ruslan_Sirazhetdinov-Tech-Lead-AI-ML.pdf&amp;embedded=true" title="Ruslan Sirazhetdinov — resume preview" loading="lazy"></iframe></div>
+                    <div class="cv-preview__frame ph"><iframe data-src="https://docs.google.com/gview?url=https://raw.githubusercontent.com/irusland/irusland/main/Ruslan_Sirazhetdinov-Tech-Lead-AI-ML.pdf&amp;embedded=true" title="Ruslan Sirazhetdinov — resume preview"></iframe></div>
                 </details>
                 </div>
             </div>
@@ -197,7 +191,7 @@
                 <h2 class="h2 visually-hidden" id="recap-title">In short</h2>
                 <div class="recap">
                     <div class="stat stat--sm recap__a"><span class="stat__num">AI/ML</span><span class="stat__cap">Tech lead</span></div>
-                    <img class="recap__object" src="https://avatars.githubusercontent.com/u/49832869?s=400" alt="" width="200" height="200" loading="lazy">
+                    <span class="recap__object ph"><img src="https://avatars.githubusercontent.com/u/49832869?s=400" alt="" width="200" height="200" loading="lazy" decoding="async" onload="this.parentNode.classList.add('is-loaded')"></span>
                     <div class="stat stat--sm recap__b"><span class="stat__num">№1</span><span class="stat__cap">Snowkite freestyle</span></div>
                     <div class="stat stat--sm recap__c"><span class="stat__num">MSc</span><span class="stat__cap">MIPT, with honors</span></div>
                 </div>

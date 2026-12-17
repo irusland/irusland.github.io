@@ -48,62 +48,42 @@
     }
     document.querySelectorAll('[data-split]').forEach(splitWords);
 
-    /* ---------- Loader ---------- */
-    const loader = document.querySelector('.loader');
-    function finishLoading() {
-        root.classList.add('is-loaded');
-        // The hero is in view at the top: reveal it now rather than wait for the observer.
-        document.querySelectorAll('.hero [data-reveal]').forEach(el => el.classList.add('is-in'));
-    }
-    (() => {
-        // The page shows at once. The loader appears only when loading really takes time
-        // (slow network), and its counter follows the resources that have actually arrived.
-        const SHOW_AFTER = 450;
-        if (!loader || reduce.matches || document.readyState === 'complete') {
-            loader?.classList.add('is-gone');
-            finishLoading();
-            return;
-        }
-        let loaded = false, visible = false;
-        const n = loader.querySelector('[data-loader-n]');
-        const bar = loader.querySelector('.loader__bar');
-        const items = [...document.images].map(img => img.complete
-            ? Promise.resolve()
-            : new Promise(r => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); }));
-        if (document.fonts) items.push(document.fonts.ready);
-        let done = 0;
-        items.forEach(p => p.then(() => { done++; }));
-        let shown = 0;
-        const tick = () => {
-            const real = items.length ? done / (items.length + 1) : 0;
-            const target = loaded ? 1 : Math.min(.95, real);
-            shown += (target - shown) * .2;
-            const p = clamp(shown);
-            n.textContent = String(Math.round(p * 100)).padStart(3, '0');
-            bar.style.setProperty('--p', p);
-            if (loaded && p > .995) {
-                n.textContent = '100';
-                bar.style.setProperty('--p', 1);
-                loader.classList.add('is-done');
-                setTimeout(finishLoading, 300);
-                setTimeout(() => loader.classList.add('is-gone'), 1100);
-                return;
-            }
-            requestAnimationFrame(tick);
-        };
-        const timer = setTimeout(() => {
-            visible = true;
-            loader.classList.add('is-visible');
-            requestAnimationFrame(tick);
-        }, SHOW_AFTER);
-        window.addEventListener('load', () => {
-            loaded = true;
-            if (visible) return; // the running counter finishes itself
-            clearTimeout(timer);
-            loader.classList.add('is-gone');
-            finishLoading();
-        }, { once: true });
-    })();
+    /* ---------- First screen: no loader, the hero plays in at once ---------- */
+    root.classList.add('is-loaded');
+    document.querySelectorAll('.hero [data-reveal]').forEach(el => el.classList.add('is-in'));
+
+    /* ---------- Placeholders whose image was already cached before this script ran ---------- */
+    document.querySelectorAll('.ph img').forEach(img => {
+        if (img.complete && img.naturalWidth) img.closest('.ph').classList.add('is-loaded');
+        img.addEventListener('error', () => img.closest('.ph').classList.add('is-loaded'), { once: true });
+    });
+
+    /* ---------- YouTube facade: swap in the real player on click ---------- */
+    document.querySelectorAll('[data-yt]').forEach(box => {
+        const link = box.querySelector('.yt');
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0`;
+            iframe.title = 'irusland YouTube video';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            iframe.allowFullscreen = true;
+            box.classList.remove('is-loaded');
+            iframe.addEventListener('load', () => box.classList.add('is-loaded'), { once: true });
+            link.replaceWith(iframe);
+        });
+    });
+
+    /* ---------- Resume preview loads only when opened ---------- */
+    document.querySelectorAll('.cv-preview').forEach(d => {
+        d.addEventListener('toggle', () => {
+            const f = d.querySelector('iframe[data-src]');
+            if (!d.open || !f) return;
+            f.addEventListener('load', () => f.closest('.ph').classList.add('is-loaded'), { once: true });
+            f.src = f.dataset.src;
+            f.removeAttribute('data-src');
+        });
+    });
 
     /* ---------- Card stagger indexes ---------- */
     document.querySelectorAll('.card-grid').forEach(grid => {

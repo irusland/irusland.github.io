@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Motion layer: loader, split headings, marquee, scroll-lit statement,
+   Motion layer: placeholders, split headings, marquee, scroll-lit statement,
    timeline, dock, progress bar, spotlight cards, window chrome.
    Tokens come from site.css.
    ========================================================================== */
@@ -10,30 +10,34 @@
 }
 
 /* --------------------------------------------------------------------------
-   Loader: a counter 000 → 100 and a hairline, then the sheet lifts away.
-   Appears only when the page is slow to load (see motion.js).
+   Placeholders: anything still loading breathes softly, then fades in.
    -------------------------------------------------------------------------- */
-.loader { display: none; }
-.js .loader.is-visible {
-    position: fixed; inset: 0; z-index: 100;
-    display: grid; place-items: center;
-    background: #000;
-    clip-path: inset(0 0 0 0);
-    transition: clip-path 1s cubic-bezier(.76, 0, .24, 1);
+.ph { position: relative; display: block; overflow: hidden; background: var(--surface); }
+.ph:not(.is-loaded) { animation: ph-breathe 1.8s ease-in-out infinite; }
+.ph:not(.is-loaded)::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgb(166 226 46 / 7%) 50%, transparent 70%);
+    transform: translateX(-100%); animation: ph-sheen 1.8s ease-in-out infinite;
 }
-.loader__in { display: grid; justify-items: center; gap: 18px; transition: opacity .4s, transform .8s cubic-bezier(.76, 0, .24, 1); }
-.loader__n {
-    color: var(--text);
-    font-family: var(--mono); font-size: clamp(56px, 9vw, 120px); font-weight: 500;
-    letter-spacing: -.04em; line-height: 1;
-    font-variant-numeric: tabular-nums;
+.ph img, .ph iframe { opacity: 0; transition: opacity .7s var(--ease); }
+.ph.is-loaded img, .ph.is-loaded iframe { opacity: 1; }
+.ph > img { width: 100%; height: 100%; object-fit: cover; }
+@keyframes ph-breathe { 0%, 100% { background-color: #1a1a1c; } 50% { background-color: #262628; } }
+@keyframes ph-sheen { to { transform: translateX(100%); } }
+
+/* YouTube facade */
+.yt { position: absolute; inset: 0; display: block; }
+.yt img { width: 100%; height: 100%; object-fit: cover; }
+.yt__play {
+    position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%;
+    background: rgb(0 0 0 / 55%); color: #fff;
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 18%);
+    transition: transform .4s var(--ease-spring), background-color .3s, color .3s;
 }
-.loader__bar { display: block; width: 160px; height: 1px; background: rgb(255 255 255 / 12%); overflow: hidden; }
-.loader__bar b { display: block; height: 100%; background: var(--lime); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
-.loader__cap { color: var(--secondary); font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
-.loader.is-done { clip-path: inset(0 0 100% 0); pointer-events: none; }
-.loader.is-done .loader__in { opacity: 0; transform: translateY(-40px); }
-.loader.is-gone { display: none; }
+.yt__play svg { margin-left: 4px; }
+.yt:hover .yt__play { transform: scale(1.1); background: var(--lime); color: #000; }
 
 /* --------------------------------------------------------------------------
    Scroll progress hairline
@@ -61,10 +65,6 @@
     }
     .js .is-in [data-split] .w__i, .js [data-split].is-in .w__i { transform: none; }
 
-    /* The hero waits for the loader. */
-    html.js:not(.is-loaded) .hero [data-reveal] > * { opacity: 0; transform: translateY(40px); filter: blur(12px); }
-    html.js:not(.is-loaded) .hero [data-split] { opacity: 1; transform: none; filter: none; }
-    html.js:not(.is-loaded) .hero [data-split] .w__i { transform: translateY(105%) rotate(4deg); }
 }
 
 /* Header: wordmark left, email right. Navigation is the dock. */
