@@ -2,14 +2,16 @@
 const STATIC_ASSETS = [
     "assets/site.css?v=8668c8f9bf0d",
     "assets/scroll-video.css?v=56d778bed9a1",
+    "assets/motion.css?v=52b1e7310f0f",
     "assets/site.js?v=b1e01cccfa10",
     "assets/scroll-video.js?v=7426836b562d",
+    "assets/motion.js?v=5a88f8a25486",
     "assets/kite-poster.jpg?v=9906cd44fa39",
     "https://avatars.githubusercontent.com/u/49832869?s=400",
     "assets/favicon.svg?v=d9da657de2c9"
 ];
 const CACHE_PREFIX = 'irusland-static-';
-const CACHE_NAME = CACHE_PREFIX + "b0a80c0ad6df";
+const CACHE_NAME = CACHE_PREFIX + "e213ed778d5a";
 const allowed = new Set(STATIC_ASSETS.map(path => new URL(path, self.location.href).href));
 const pending = new Map();
 

@@ -13,12 +13,24 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin,cyrillic">
     <link rel="stylesheet" href="assets/site.css?v=8668c8f9bf0d">
     <link rel="stylesheet" href="assets/scroll-video.css?v=56d778bed9a1">
+    <link rel="stylesheet" href="assets/motion.css?v=52b1e7310f0f">
     <script>document.documentElement.classList.add('js');</script>
     <script src="assets/site.js?v=b1e01cccfa10" defer></script>
     <script src="assets/scroll-video.js?v=7426836b562d" defer></script>
+    <script src="assets/motion.js?v=5a88f8a25486" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Loader: counts to 100, then lifts away. Shown once per session. -->
+    <div class="loader" aria-hidden="true">
+        <div class="loader__in">
+            <span class="loader__n" data-loader-n>000</span>
+            <i class="loader__bar"><b></b></i>
+            <span class="loader__cap">irusland</span>
+        </div>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
 
     <!-- Brand atmosphere: a lime tunnel grid behind all content. -->
     <canvas class="tunnel" aria-hidden="true"></canvas>
@@ -26,12 +38,7 @@
     <header class="header">
         <div class="wrap wrap--wide header__row">
             <a class="wordmark" href="#top" aria-label="Ruslan Sirazhetdinov, back to top">irusland</a>
-            <nav class="nav" aria-label="Main navigation">
-                <a href="#film">Sport</a>
-                <a href="#links">Links</a>
-                <a href="#resume">Resume</a>
-                <a href="#contact">Contact</a>
-            </nav>
+            <a class="header__mail" href="mailto:irusland@icloud.com">Email <span aria-hidden="true">↗</span></a>
         </div>
     </header>
 
@@ -41,7 +48,7 @@
             <div class="wrap center" data-reveal>
                 <img class="hero__avatar" src="https://avatars.githubusercontent.com/u/49832869?s=400" alt="Ruslan Sirazhetdinov" width="132" height="132" fetchpriority="high">
                 <p class="eyebrow">AI/ML Tech Lead · World Champion</p>
-                <h1 class="hero__title" id="hero-title">Ruslan<br>Sirazhetdinov.</h1>
+                <h1 class="hero__title" id="hero-title" data-split>Ruslan<br>Sirazhetdinov.</h1>
                 <p class="lead">I build <em>machine learning systems</em>. And fly kites at <span class="nowrap">world-champion</span> level.</p>
                 <div class="actions">
                     <a class="btn btn--primary hot-glow" href="mailto:irusland@icloud.com">Email me</a>
@@ -49,15 +56,42 @@
                 </div>
             </div>
             <a class="scroll-cue" href="#about" aria-label="Scroll to the next section">
-                <svg width="20" height="28" viewBox="0 0 20 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 6 6-6"/><path d="m4 15 6 6 6-6"/></svg>
+                <span class="mouse" aria-hidden="true"></span><span aria-hidden="true">Scroll down</span>
             </a>
+        </section>
+
+        <!-- Running lines: the two halves of the story. -->
+        <div class="marquee" aria-label="Machine learning, tech lead, computer science, MIPT. Snowkite freestyle, world champion, sailing, master of sports.">
+            <div class="marquee__row" data-dir="-1" aria-hidden="true">
+                <div class="marquee__set">
+                    <span class="marquee__item">Machine Learning<span class="marquee__star">✦</span></span>
+                    <span class="marquee__item">AI Tech Lead<span class="marquee__star">✦</span></span>
+                    <span class="marquee__item">Computer Science<span class="marquee__star">✦</span></span>
+                    <span class="marquee__item">MIPT<span class="marquee__star">✦</span></span>
+                </div>
+            </div>
+            <div class="marquee__row marquee__row--ghost" data-dir="1" aria-hidden="true">
+                <div class="marquee__set">
+                    <span class="marquee__item">Snowkite Freestyle<span class="marquee__star">✦</span></span>
+                    <span class="marquee__item">World Champion<span class="marquee__star">✦</span></span>
+                    <span class="marquee__item">Sailing<span class="marquee__star">✦</span></span>
+                    <span class="marquee__item">Master of Sports<span class="marquee__star">✦</span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statement: words light up one by one while the block is pinned. -->
+        <section class="statement" aria-label="Statement">
+            <div class="statement__stick">
+                <p class="statement__text"><span class="statement__eyebrow">In one paragraph</span><span data-words>I lead teams that ship <em>machine learning</em> systems. I studied computer science at <em>MIPT</em> with honors. And when the wind picks up, I fly kites at <em>world‑champion</em> level.</span></p>
+            </div>
         </section>
 
         <!-- StatRow: three disciplines -->
         <section class="screen" id="about" aria-labelledby="about-title">
             <div class="wrap wrap--wide center" data-reveal>
                 <p class="eyebrow">About</p>
-                <h2 class="h2" id="about-title">One person.<br>Three disciplines.</h2>
+                <h2 class="h2" id="about-title" data-split>One person.<br>Three disciplines.</h2>
                 <ul class="stat-row" aria-label="Highlights">
                     <li class="stat stat--md"><span class="stat__num">AI/ML</span><span class="stat__cap">Software development <em>tech lead</em></span></li>
                     <li class="stat stat--md"><span class="stat__num">MSc</span><span class="stat__cap">Computer Science, <em>MIPT</em>, with honors</span></li>
@@ -102,7 +136,7 @@
         <section class="screen" id="links" aria-labelledby="links-title">
             <div class="wrap wrap--wide" data-reveal>
                 <p class="eyebrow"><span class="tnum" data-count="6">6</span> places to find me</p>
-                <h2 class="h2" id="links-title">Find me online.</h2>
+                <h2 class="h2" id="links-title" data-split>Find me online.</h2>
                 <ul class="card-grid">
                     <li><a class="card card--link" href="https://youtube.com/@irusland" target="_blank" rel="noopener noreferrer"><span class="card__title">YouTube</span><span class="card__text">Explainer videos</span><span class="card__arrow" aria-hidden="true">↗</span></a></li>
                     <li><a class="card card--link" href="https://linkedin.com/in/irusland" target="_blank" rel="noopener noreferrer"><span class="card__title">LinkedIn</span><span class="card__text">Professional profile</span><span class="card__arrow" aria-hidden="true">↗</span></a></li>
@@ -118,8 +152,11 @@
         <section class="screen" id="youtube" aria-labelledby="youtube-title">
             <div class="wrap wrap--wide center" data-reveal>
                 <p class="eyebrow">YouTube</p>
-                <h2 class="h2" id="youtube-title">One idea per video.</h2>
-                <div class="video-card"><iframe src="https://www.youtube.com/embed/Y9FJG1jNt3s" title="irusland YouTube channel" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+                <h2 class="h2" id="youtube-title" data-split>One idea per video.</h2>
+                <div class="win">
+                    <div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span class="win__title">youtube.com/@irusland</span></div>
+                    <div class="video-card"><iframe src="https://www.youtube.com/embed/Y9FJG1jNt3s" title="irusland YouTube channel" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+                </div>
                 <div class="actions">
                     <a class="btn btn--secondary" href="https://youtube.com/@irusland" target="_blank" rel="noopener noreferrer">More on YouTube <span aria-hidden="true">↗</span></a>
                 </div>
@@ -128,14 +165,18 @@
 
         <!-- Resume: Steps -->
         <section class="screen" id="resume" aria-labelledby="resume-title">
-            <div class="wrap" data-reveal>
-                <p class="eyebrow">Resume</p>
-                <h2 class="h2" id="resume-title">From the water<br>to the model.</h2>
-                <ol class="steps">
-                    <li class="step"><span class="step__num tnum">01</span><span class="step__body"><span class="step__title">Sailing</span><span class="step__text">Master of Sports of Russia.</span></span></li>
-                    <li class="step"><span class="step__num tnum">02</span><span class="step__body"><span class="step__title">Snowkite freestyle</span><span class="step__text">World Champion.</span></span></li>
-                    <li class="step"><span class="step__num tnum">03</span><span class="step__body"><span class="step__title">Computer Science</span><span class="step__text">Master's with honors, <a href="https://mipt.ru" target="_blank" rel="noopener noreferrer">MIPT <span aria-hidden="true">↗</span></a></span></span></li>
-                    <li class="step is-active" aria-current="step"><span class="step__num tnum">04</span><span class="step__body"><span class="step__title">AI/ML Tech Lead</span><span class="step__text">Now. Leading ML software development.</span></span></li>
+            <div class="wrap wrap--wide tl-layout">
+                <div class="tl-layout__head" data-reveal>
+                    <p class="eyebrow">Resume</p>
+                    <h2 class="h2" id="resume-title" data-split>From the water<br>to the model.</h2>
+                    <p class="lead">Four stops. Each one taught discipline for the next.</p>
+                </div>
+                <div data-reveal>
+                <ol class="timeline">
+                    <li class="tl"><span class="tl__dot" aria-hidden="true"></span><span class="tl__year">01 — Water</span><div class="tl__card"><span class="tl__title">Sailing</span><span class="tl__text">Master of Sports of Russia.</span></div></li>
+                    <li class="tl"><span class="tl__dot" aria-hidden="true"></span><span class="tl__year">02 — Snow</span><div class="tl__card"><span class="tl__title">Snowkite freestyle</span><span class="tl__text">World Champion.</span></div></li>
+                    <li class="tl"><span class="tl__dot" aria-hidden="true"></span><span class="tl__year">03 — Science</span><div class="tl__card"><span class="tl__title">Computer Science</span><span class="tl__text">Master's with honors, <a href="https://mipt.ru" target="_blank" rel="noopener noreferrer">MIPT <span aria-hidden="true">↗</span></a></span></div></li>
+                    <li class="tl tl--now" aria-current="step"><span class="tl__dot" aria-hidden="true"></span><span class="tl__year">04 — Now</span><div class="tl__card"><span class="tl__badge">Current</span><span class="tl__title">AI/ML Tech Lead</span><span class="tl__text">Leading ML software development.</span></div></li>
                 </ol>
                 <div class="actions">
                     <a class="btn btn--primary hot-glow" href="https://github.com/irusland/irusland/raw/main/Ruslan_Sirazhetdinov-Tech-Lead-AI-ML.pdf" target="_blank" rel="noopener noreferrer">Download CV <span aria-hidden="true">↓</span></a>
@@ -145,6 +186,7 @@
                     <summary class="btn btn--ghost">Preview resume <span class="cv-preview__sign" aria-hidden="true">+</span></summary>
                     <div class="cv-preview__frame"><iframe src="https://docs.google.com/gview?url=https://raw.githubusercontent.com/irusland/irusland/main/Ruslan_Sirazhetdinov-Tech-Lead-AI-ML.pdf&amp;embedded=true" title="Ruslan Sirazhetdinov — resume preview" loading="lazy"></iframe></div>
                 </details>
+                </div>
             </div>
         </section>
 
@@ -166,20 +208,34 @@
         <section class="screen" id="contact" aria-labelledby="contact-title">
             <div class="wrap" data-reveal>
                 <p class="eyebrow">Contact</p>
-                <h2 class="h2" id="contact-title">Let’s talk.</h2>
+                <h2 class="h2" id="contact-title" data-split>Let’s talk.</h2>
                 <p class="lead">Email is best. <em>Telegram</em> works too.</p>
                 <div class="actions">
                     <a class="btn btn--primary hot-glow" href="mailto:irusland@icloud.com">Email me</a>
                     <a class="btn btn--secondary" href="https://t.me/irusland" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
                 </div>
+                <div class="win">
+                <div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span class="win__title">zsh — irusland</span></div>
                 <pre class="code-card" aria-label="Contact details"><code><span class="code-card__prompt">$</span> whoami
 Ruslan Sirazhetdinov
 <span class="code-card__prompt">$</span> contact --list
 email     irusland@icloud.com
-telegram  @irusland</code></pre>
+telegram  @irusland
+<span class="code-card__prompt">$</span> <span class="caret" aria-hidden="true"></span></code></pre>
+                </div>
             </div>
         </section>
     </main>
+
+    <!-- Floating dock: main navigation with a sliding indicator. -->
+    <nav class="dock" aria-label="Main navigation">
+        <span class="dock__ind" aria-hidden="true"></span>
+        <a href="#film">Sport</a>
+        <a href="#links">Links</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+        <a class="dock__cta" href="mailto:irusland@icloud.com">Email</a>
+    </nav>
 
     <footer class="footer">
         <div class="wrap wrap--wide footer__row">
