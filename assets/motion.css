@@ -285,5 +285,52 @@
     .js .is-in .vids > li { opacity: 1; transform: none; }
 }
 
+/* --------------------------------------------------------------------------
+   Latest uploads: a horizontal strip; videos and shorts share one height.
+   -------------------------------------------------------------------------- */
+.screen--auto { min-height: 0; }
+.screen[hidden] { display: none; }
+.latest__head { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+.live-dot { display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: var(--lime); vertical-align: 2px; animation: ping 2.4s var(--ease-out) infinite; }
+.strip-nav { display: none; gap: 8px; }
+@media (min-width: 820px) { .strip-nav { display: flex; } }
+.strip-nav__btn {
+    width: 48px; height: 48px; border: 0; border-radius: 50%;
+    background: var(--surface); color: var(--text); font: inherit; font-size: 18px; cursor: pointer;
+    transition: background-color .2s, transform .3s var(--ease-spring);
+}
+.strip-nav__btn:hover { background: var(--surface-2); transform: scale(1.08); }
+.strip {
+    --h: clamp(240px, 34vw, 340px);
+    --pad: max(var(--gutter), (100% - var(--col-wide)) / 2);
+    display: flex; gap: 16px; align-items: start;
+    margin-top: 40px; padding: 4px var(--pad) 24px;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad);
+    scrollbar-width: none; cursor: grab;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
+}
+.strip::-webkit-scrollbar { display: none; }
+.strip.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.strip.is-dragging .yt { pointer-events: none; }
+.up { flex: none; width: calc(var(--h) * 16 / 9); scroll-snap-align: start; }
+.up--short { width: calc(var(--h) * 9 / 16); }
+.up__media { height: var(--h); border-radius: 18px; box-shadow: 0 0 0 1px rgb(255 255 255 / 6%); }
+.up__media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.up .yt img { transition: opacity .7s var(--ease), transform 1.2s var(--ease-out); user-select: none; }
+.up .yt:hover img { transform: scale(1.05); }
+.up .yt__play { width: 52px; height: 52px; }
+.up__meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 14px; color: var(--secondary); font-family: var(--mono); font-size: 12px; letter-spacing: .02em; }
+.up__kind { color: var(--lime); text-transform: uppercase; letter-spacing: .08em; }
+.up__title {
+    margin-top: 4px; color: var(--text); font-size: 16px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .js .up { opacity: 0; transform: translateX(60px); animation: up-in .9s var(--ease-out) forwards; animation-delay: calc(var(--ci, 0) * 70ms + 150ms); }
+    @keyframes up-in { to { opacity: 1; transform: none; } }
+}
+
 /* Leave room above the dock at the bottom of the page. */
 .footer { padding-bottom: 110px; }

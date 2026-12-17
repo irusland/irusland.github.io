@@ -17,11 +17,11 @@
     <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
     <link rel="stylesheet" href="assets/site.css?v=8668c8f9bf0d">
     <link rel="stylesheet" href="assets/scroll-video.css?v=44ced73e055d">
-    <link rel="stylesheet" href="assets/motion.css?v=435b01c7643a">
+    <link rel="stylesheet" href="assets/motion.css?v=c6266b46898a">
     <script>document.documentElement.classList.add('js');</script>
     <script src="assets/site.js?v=b1e01cccfa10" defer></script>
     <script src="assets/scroll-video.js?v=478e69ce66de" defer></script>
-    <script src="assets/motion.js?v=a058922c41b5" defer></script>
+    <script src="assets/motion.js?v=24d6148d2ffd" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -171,6 +171,21 @@
                     <a class="btn btn--secondary" href="https://youtube.com/@irusland" target="_blank" rel="noopener noreferrer">More on YouTube <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
+        </section>
+
+        <!-- Latest uploads: filled from assets/feed/youtube.json, refreshed every 3 hours by a GitHub Action. -->
+        <section class="screen screen--auto" id="latest" aria-labelledby="latest-title" data-feed="assets/feed/youtube.json" hidden>
+            <div class="wrap wrap--wide latest__head" data-reveal>
+                <div>
+                    <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Fresh from YouTube</p>
+                    <h2 class="h2" id="latest-title">Latest uploads.</h2>
+                </div>
+                <div class="strip-nav">
+                    <button type="button" class="strip-nav__btn" data-strip-go="-1" aria-label="Scroll back">←</button>
+                    <button type="button" class="strip-nav__btn" data-strip-go="1" aria-label="Scroll forward">→</button>
+                </div>
+            </div>
+            <ul class="strip" aria-label="Latest uploads"></ul>
         </section>
 
         <!-- Resume: Steps -->

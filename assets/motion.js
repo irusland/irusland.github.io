@@ -58,21 +58,87 @@
         img.addEventListener('error', () => img.closest('.ph').classList.add('is-loaded'), { once: true });
     });
 
-    /* ---------- YouTube facade: swap in the real player on click ---------- */
-    document.querySelectorAll('[data-yt]').forEach(box => {
-        const link = box.querySelector('.yt');
-        link.addEventListener('click', e => {
-            e.preventDefault();
-            const iframe = document.createElement('iframe');
-            iframe.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0`;
-            iframe.title = link.getAttribute('aria-label').replace(/^Play (video|short): /, '');
-            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-            iframe.allowFullscreen = true;
-            box.classList.remove('is-loaded');
-            iframe.addEventListener('load', () => box.classList.add('is-loaded'), { once: true });
-            link.replaceWith(iframe);
-        });
+    /* ---------- YouTube facade: swap in the real player on click (works for cards added later) ---------- */
+    document.addEventListener('click', e => {
+        const link = e.target.closest('[data-yt] .yt');
+        if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        // In the uploads strip a drag must not count as a click.
+        if (link.closest('.strip')?.dataset.dragged === '1') { e.preventDefault(); return; }
+        e.preventDefault();
+        const box = link.closest('[data-yt]');
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0`;
+        iframe.title = link.getAttribute('aria-label').replace(/^Play (video|short): /, '');
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        box.classList.remove('is-loaded');
+        iframe.addEventListener('load', () => box.classList.add('is-loaded'), { once: true });
+        link.replaceWith(iframe);
     });
+
+    /* ---------- Latest uploads: rendered from assets/feed/youtube.json (updated by a GitHub Action) ---------- */
+    (async () => {
+        const section = document.querySelector('[data-feed]');
+        if (!section) return;
+        const strip = section.querySelector('.strip');
+        let data;
+        try {
+            const res = await fetch(section.dataset.feed, { cache: 'no-cache' });
+            if (!res.ok) throw new Error(res.status);
+            data = await res.json();
+        } catch {
+            return; // the section stays hidden; nothing else depends on it
+        }
+        const items = (data.items || []).filter(i => i.id);
+        if (!items.length) return;
+        const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto', style: 'short' });
+        const ago = iso => {
+            const days = Math.round((new Date(iso) - Date.now()) / 864e5);
+            if (days > -1) return 'today';
+            if (days > -30) return rtf.format(days, 'day');
+            if (days > -365) return rtf.format(Math.round(days / 30), 'month');
+            return rtf.format(Math.round(days / 365), 'year');
+        };
+        const views = n => n >= 1000 ? `${(n / 1000).toFixed(n >= 1e4 ? 0 : 1)}K views` : `${n} view${n === 1 ? '' : 's'}`;
+        const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        strip.innerHTML = items.map((v, i) => {
+            const thumb = v.short ? `https://i.ytimg.com/vi/${v.id}/oar2.jpg` : `https://i.ytimg.com/vi/${v.id}/hq720.jpg`;
+            const kind = v.short ? 'short' : 'video';
+            return `<li class="up${v.short ? ' up--short' : ''}" style="--ci:${i}">
+                <div class="up__media ph" data-yt="${v.id}">
+                    <a class="yt" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${kind}: ${esc(v.title)}" draggable="false">
+                        <img src="${thumb}" alt="" loading="lazy" decoding="async" draggable="false" onload="this.closest('.ph').classList.add('is-loaded')" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'">
+                        <span class="yt__play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                    </a>
+                </div>
+                <p class="up__meta"><span class="up__kind">${v.short ? 'Short' : 'Video'}</span> ${ago(v.published)} · ${views(v.views || 0)}</p>
+                <p class="up__title">${esc(v.title)}</p>
+            </li>`;
+        }).join('');
+        section.hidden = false;
+        requestAnimationFrame(() => section.querySelector('[data-reveal]')?.classList.add('is-in'));
+
+        // Drag to scroll with a mouse (touch and trackpads scroll natively).
+        let down = false, startX = 0, startLeft = 0;
+        strip.addEventListener('pointerdown', e => {
+            if (e.pointerType !== 'mouse') return;
+            down = true; startX = e.clientX; startLeft = strip.scrollLeft; strip.dataset.dragged = '0';
+        });
+        window.addEventListener('pointermove', e => {
+            if (!down) return;
+            const dx = e.clientX - startX;
+            if (Math.abs(dx) > 5) { strip.dataset.dragged = '1'; strip.classList.add('is-dragging'); }
+            strip.scrollLeft = startLeft - dx;
+        });
+        window.addEventListener('pointerup', () => {
+            if (!down) return;
+            down = false; strip.classList.remove('is-dragging');
+            setTimeout(() => { strip.dataset.dragged = '0'; }, 0);
+        });
+        section.querySelectorAll('[data-strip-go]').forEach(btn => btn.addEventListener('click', () => {
+            strip.scrollBy({ left: Number(btn.dataset.stripGo) * strip.clientWidth * 0.8, behavior: 'smooth' });
+        }));
+    })();
 
     /* ---------- Resume preview loads only when opened ---------- */
     document.querySelectorAll('.cv-preview').forEach(d => {
