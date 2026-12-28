@@ -2,6 +2,14 @@
  "channel": "https://www.youtube.com/@irusland",
  "items": [
   {
+   "id": "oJxaHfz6UnY",
+   "title": "This is freestyle in Dubai 🇦🇪",
+   "published": "2026-12-27T20:44:18+00:00",
+   "short": true,
+   "url": "https://www.youtube.com/shorts/oJxaHfz6UnY",
+   "views": 1200
+  },
+  {
    "id": "Vk3MeIGGeEw",
    "title": "Your LLM writes 15 tokens of JSON to give you one class. Jev needs one step.",
    "published": "2026-11-08T18:17:03+00:00",
@@ -23,7 +31,7 @@
    "published": "2026-10-20T20:08:53+00:00",
    "short": true,
    "url": "https://www.youtube.com/shorts/i_KBXIOH5oA",
-   "views": 1252
+   "views": 1254
   },
   {
    "id": "J5L5umC9jNM",
@@ -88,14 +96,6 @@
    "short": false,
    "url": "https://www.youtube.com/watch?v=BCrwk9Y-ylE",
    "views": 472
-  },
-  {
-   "id": "D5MiRu3c894",
-   "title": "Secret spot in Mauritius 😍",
-   "published": "2026-09-30T13:04:18+00:00",
-   "short": true,
-   "url": "https://www.youtube.com/shorts/D5MiRu3c894",
-   "views": 1318
   }
  ]
 }
